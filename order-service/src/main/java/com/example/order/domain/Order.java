@@ -1,4 +1,4 @@
-package com.example.order.entity;
+package com.example.order.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -1,7 +1,8 @@
 package com.example.order;
 
+import com.example.order.domain.OrderRepository;
 import com.example.order.dto.CreateOrderRequest;
-import com.example.order.entity.Order;
+import com.example.order.domain.Order;
 import com.example.order.event.OrderCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -29,7 +30,8 @@ public class OrderService {
         OrderCreatedEvent event = new OrderCreatedEvent(
                 savedOrder.getId(),
                 savedOrder.getProductId(),
-                savedOrder.getQuantity()
+                savedOrder.getQuantity(),
+                savedOrder.getTotalPrice()
         );
 
         kafkaTemplate.send("order-created",

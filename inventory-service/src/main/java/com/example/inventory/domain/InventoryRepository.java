@@ -1,4 +1,4 @@
-package com.example.inventory;
+package com.example.inventory.domain;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,6 +1,9 @@
-package com.example.inventory.event;
+package com.example.inventory.consumer;
 
 import com.example.inventory.InventoryService;
+import com.example.inventory.event.InventoryReservationFailedEvent;
+import com.example.inventory.event.InventoryReservedEvent;
+import com.example.inventory.event.OrderCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -22,16 +25,14 @@ public class OrderCreatedConsumer {
         log.info("Received OrderCreated event: {}", event);
 
         try {
-            inventoryService.deduct(
-                    event.productId(),
-                    event.quantity()
-            );
+            inventoryService.deduct(event.productId(), event.quantity());
 
             InventoryReservedEvent reservedEvent =
                     new InventoryReservedEvent(
                             event.orderId(),
                             event.productId(),
-                            event.quantity()
+                            event.quantity(),
+                            event.totalPrice()
                     );
 
             reservedKafkaTemplate.send(

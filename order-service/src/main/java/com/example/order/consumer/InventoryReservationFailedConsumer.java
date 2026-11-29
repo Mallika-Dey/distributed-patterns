@@ -1,7 +1,8 @@
-package com.example.order.event;
+package com.example.order.consumer;
 
-import com.example.order.OrderRepository;
-import com.example.order.entity.Order;
+import com.example.order.domain.Order;
+import com.example.order.domain.OrderRepository;
+import com.example.order.event.InventoryReservationFailedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;

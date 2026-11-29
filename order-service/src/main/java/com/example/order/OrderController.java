@@ -1,7 +1,7 @@
 package com.example.order;
 
 import com.example.order.dto.CreateOrderRequest;
-import com.example.order.entity.Order;
+import com.example.order.domain.Order;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

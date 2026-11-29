@@ -1,29 +1,29 @@
-package com.example.order.event;
+package com.example.order.consumer;
 
-import com.example.order.OrderRepository;
-import com.example.order.entity.Order;
+import com.example.order.domain.OrderRepository;
+import com.example.order.event.PaymentCompletedEvent;
+import com.example.order.domain.Order;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
-public class InventoryReservedConsumer {
+@Slf4j
+public class PaymentCompletedConsumer {
 
     private final OrderRepository orderRepository;
 
     @KafkaListener(
-            topics = "inventory-reserved",
+            topics = "payment-completed",
             properties = {
-                    "spring.json.value.default.type=com.example.order.event.InventoryReservedEvent"
+                    "spring.json.value.default.type=com.example.order.event.PaymentCompletedEvent"
             }
     )
-    public void consume(InventoryReservedEvent event) {
+    public void consume(PaymentCompletedEvent event) {
 
-        log.info("Received InventoryReserved event: {}", event);
+        log.info("Received PaymentCompleted event: {}", event);
 
         Order order = orderRepository.findById(event.orderId())
                 .orElseThrow(() ->
@@ -33,6 +33,6 @@ public class InventoryReservedConsumer {
 
         orderRepository.save(order);
 
-        log.info("Order {} confirmed successfully", event.orderId());
+        log.info("Order {} confirmed after successful payment", event.orderId());
     }
 }
