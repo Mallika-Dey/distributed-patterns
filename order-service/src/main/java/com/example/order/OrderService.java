@@ -1,6 +1,8 @@
 package com.example.order;
 
 import com.example.order.dto.CreateOrderRequest;
+import com.example.order.entity.Order;
+import com.example.order.event.OrderCreatedEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -30,8 +32,7 @@ public class OrderService {
                 savedOrder.getQuantity()
         );
 
-        kafkaTemplate.send(
-                "order-created",
+        kafkaTemplate.send("order-created",
                 savedOrder.getId().toString(),
                 event
         );

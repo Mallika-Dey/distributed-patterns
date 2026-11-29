@@ -1,6 +1,6 @@
-package com.example.order;
+package com.example.inventory.event;
 
-public record OrderCreatedEvent(
+public record InventoryReservedEvent(
         Long orderId,
         Long productId,
         Integer quantity
